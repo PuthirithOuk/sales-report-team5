@@ -9,8 +9,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-import edu.itc.salesreport.RunningTotals;
-import edu.itc.salesreport.UnsafeRunningTotals;
 import edu.itc.salesreport.ingest.CsvTransactionParser;
 import edu.itc.salesreport.ingest.InvalidRowException;
 import edu.itc.salesreport.ingest.SalesDataGenerator;
@@ -69,6 +67,9 @@ public final class LostUpdateExperiment {
             return new UnsafeRunningTotals();
         }
         // Task 2: add "sync"   -> new SynchronizedRunningTotals()
+        if (impl.equals("sync")) {
+            return new SynchronizedRunningTotals();
+        }
         // Task 3: add "atomic" -> new AtomicRunningTotals()
         throw new IllegalArgumentException("unknown: " + impl);
     }

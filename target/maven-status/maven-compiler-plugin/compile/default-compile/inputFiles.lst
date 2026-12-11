@@ -6,7 +6,9 @@ D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\sale
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\ReportEngine.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\RunningTotals.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\SequentialReportEngine.java
+D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\SynchronizedRunningTotals.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\UnsafeRunningTotals.java
+D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\engine\VolatileRunningTotals.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\ingest\CsvTransactionParser.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\ingest\InvalidRowException.java
 D:\Year3_Semester01_ITC\SE_Concepts\Labs\ch05-v1\ch05\src\main\java\edu\itc\salesreport\ingest\SalesDataGenerator.java
