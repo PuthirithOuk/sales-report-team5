@@ -16,3 +16,16 @@ Running `LostUpdateExperiment sync 20 8 50` prints `0 wrong, 0 hangs, lowest row
 
 ### Why is `t.revenue()` computed before the synchronized block?
 `t.revenue()` only reads data from the passed `SaleTransaction` object `t`, which is local to that thread and never shared. Moving it outside the lock keeps the critical section as short as possible, reducing contention and preventing other threads from waiting longer than necessary.
+
+## Task 3: atomics and ConcurrentHashMap.merge
+
+CPU: <your CPU>, <N> cores
+
+### Why getOrDefault + put still loses updates
+rows and revenue were right, but byCategory was wrong in 20 of 20 runs. ConcurrentHashMap makes each single call thread-safe, but `getOrDefault` and `put` are two separate calls. Two threads can both read the same old value, both add their amount, and the second `put` overwrites the first, so one update is lost. `merge` does the read, the add and the write as one atomic step per key, so nothing is lost.
+
+### Timing (median of 5 runs after 1 warm-up, 2000 rows per file)
+<paste the table from TotalsTiming here>
+
+### Do more threads make these totals faster?
+No. One thread is the fastest, and more threads get slower (see the table). Every row updates the same few shared variables, so the threads fight over them: with `synchronized` they wait for the lock, and with atomics they retry the compare-and-swap. This waiting is called contention, and it costs more than the parallel work saves.

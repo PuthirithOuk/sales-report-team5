@@ -1,12 +1,13 @@
 package edu.itc.salesreport.engine;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import edu.itc.salesreport.model.SaleTransaction;
-import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import edu.itc.salesreport.model.SaleTransaction;
 
 class RunningTotalsTest {
     static List<List<SaleTransaction>> files;
@@ -24,6 +25,10 @@ class RunningTotalsTest {
     }
 
     // Task 3: add a test atomicTotalsAreAlwaysRight() here
+    @Test
+    void atomicTotalsAreAlwaysRight() throws Exception {
+        checkFiftyRuns("atomic");
+    }
 
     private void checkFiftyRuns(String impl) throws Exception {
         int wrong = 0;
